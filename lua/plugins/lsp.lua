@@ -108,7 +108,14 @@ local servers = {
     -- yamlls = { name = "yaml-language-server" },
     -- texlab = {}, -- latex
     tinymist = { cond = vim.fn.executable("typst") == 1 }, -- typst
-    qmlls = { cond = vim.fn.executable("qs") == 1 }, -- quickshell config files
+    -- quickshell config files
+    qmlls = {
+        cond = vim.fn.executable("qs") == 1,
+        -- Mason’s `qmlls` is missing `libodbc.so.2`, use the one installed with quickshell
+        install = false,
+        cmd = { "qmlls6" },
+        filetypes = { "qml" },
+    },
     -- julials = { name = "julia-lsp" },
     -- ansiblels = { name = "ansible-language-server" },
     vimls = { name = "vim-language-server" },
@@ -397,8 +404,9 @@ return {
 
             local function ensure_tool_installed(tool)
                 local cond = ensure_installed[tool].cond
+                local install = ensure_installed[tool].install
                 local version = ensure_installed[tool].version
-                if cond == false then
+                if cond == false or install == false then
                     return
                 end
 
