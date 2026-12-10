@@ -186,7 +186,7 @@ local servers = {
             },
         },
     },
-    omnisharp = { cond = vim.fn.executable("dotnet") == 1 },
+    omnisharp = { cond = vim.fn.executable("dotnet") == 1 and false },
 }
 
 local formatters = {
