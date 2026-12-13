@@ -1,7 +1,6 @@
 -- search/replace in multiple files
 return {
     "MagicDuck/grug-far.nvim",
-    enabled = vim.fn.has("nvim-0.11") == 1,
     cond = vim.fn.executable("rg") == 1,
     cmd = "GrugFar",
     keys = {

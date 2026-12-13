@@ -10,9 +10,10 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 })
 
 -- Highlight on yank
+local highlight_yank = vim.hl.hl_op or vim.hl.on_yank
 vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function()
-        vim.hl.on_yank({
+        highlight_yank({
             -- higroup = "IncSearch",
             -- higroup = "Substitute",
             -- higroup = "Search",
@@ -115,7 +116,7 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
     pattern = require("core.util").get_disabled_filetypes("close_with_q"),
     callback = function(event)
         vim.bo[event.buf].buflisted = false
-        vim.keymap.set("n", "q", "<cmd>quit<cr>", { buffer = event.buf, silent = true })
+        vim.keymap.set("n", "q", "<cmd>quit<cr>", { buf = event.buf, silent = true })
     end,
     desc = "Set these filetypes to close with q-press and to not be in the buffers list",
     group = augroup("close_with_q"),

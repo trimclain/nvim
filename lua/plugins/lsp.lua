@@ -263,7 +263,7 @@ return {
                         vim.keymap.set("n", keys, func, {
                             noremap = true,
                             silent = true,
-                            buffer = event.buf,
+                            buf = event.buf,
                             desc = "LSP: " .. desc,
                         })
                     end
@@ -305,7 +305,7 @@ return {
                     if require("core.util").has_plugin("inc-rename.nvim") then
                         vim.keymap.set("n", "grn", function()
                             return ":IncRename " .. vim.fn.expand("<cword>")
-                        end, { buffer = event.buf, desc = "LSP: Rename", expr = true })
+                        end, { buf = event.buf, desc = "LSP: Rename", expr = true })
                     end
 
                     map("gl", vim.diagnostic.open_float, "Get Line Diagnostics")
@@ -317,7 +317,9 @@ return {
                             vim.diagnostic.jump({
                                 count = (next and 1 or -1) * vim.v.count1,
                                 severity = severity and vim.diagnostic.severity[severity] or nil,
-                                float = true,
+                                on_jump = function(_, buf)
+                                    vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false })
+                                end,
                             })
                         end
                     end

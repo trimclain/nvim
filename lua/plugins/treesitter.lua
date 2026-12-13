@@ -5,7 +5,6 @@ return {
     -- NOTE: in worst case tree-sitter-cli can be installed using Mason
     enabled = CONFIG.plugins.treesitter and vim.fn.executable("tree-sitter") == 1,
     branch = "main",
-    commit = vim.fn.has("nvim-0.12") == 0 and "7caec274fd19c12b55902a5b795100d21531391f" or nil,
     build = ":TSUpdate",
     dependencies = {
         {
@@ -364,13 +363,13 @@ return {
                 end
 
                 vim.api.nvim_win_set_cursor(win, { math.max(1, math.min(new_row, #lines)), 0 })
-            end, { buffer = buf, silent = true })
+            end, { buf = buf, silent = true })
 
             vim.keymap.set("n", "q", function()
                 if vim.api.nvim_win_is_valid(win) then
                     vim.api.nvim_win_close(win, true)
                 end
-            end, { buffer = buf, silent = true })
+            end, { buf = buf, silent = true })
         end
         vim.api.nvim_create_user_command("TSInstallInfo", parser_info, { desc = "Show Treesitter Parsers Status" })
     end,

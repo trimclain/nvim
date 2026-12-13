@@ -96,7 +96,7 @@ keymap("n", "N", "Nzzzv", opts) -- and backwards
 --             if vim.fn.foldlevel(".") > 0 then
 --                 vim.cmd.normal({ "za", bang = true })
 --             end
---         end, { buffer = event.buf, silent = true })
+--         end, { buf = event.buf, silent = true })
 --     end,
 --     group = vim.api.nvim_create_augroup("trimclain/toggle_fold", { clear = true }),
 --     desc = "Toggle fold under the cursor",

@@ -6,8 +6,7 @@ vim.opt_local.tabstop = tabwidth
 vim.opt_local.colorcolumn = "120"
 vim.opt_local.textwidth = 120
 
--- buffer set to true means the keymap is set only in the buffer this was sourced in
-local opts = { noremap = true, silent = true, buffer = true }
+local opts = { noremap = true, silent = true, buf = 0 }
 local add_desc = function(desc)
     return vim.tbl_extend("error", opts, { desc = desc })
 end
@@ -18,11 +17,11 @@ vim.b.is_todo_list = false
 --- Toggle writing TODO lists in current markdown buffer
 local toggle_inserting_checkboxes = function()
     if vim.b.is_todo_list == false then
-        vim.keymap.set("i", "<cr>", "<cr>- [ ] ", { buffer = vim.b.todo_list_bufnr })
+        vim.keymap.set("i", "<cr>", "<cr>- [ ] ", { buf = vim.b.todo_list_bufnr })
         vim.b.is_todo_list = true
         vim.notify("Enabled TODO List")
     else
-        vim.keymap.del("i", "<cr>", { buffer = vim.b.todo_list_bufnr })
+        vim.keymap.del("i", "<cr>", { buf = vim.b.todo_list_bufnr })
         vim.b.is_todo_list = false
         vim.notify("Disabled TODO List")
     end

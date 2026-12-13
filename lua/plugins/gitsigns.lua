@@ -37,7 +37,7 @@ return {
                 local gs = package.loaded.gitsigns
 
                 local function map(mode, lhs, rhs, desc)
-                    vim.keymap.set(mode, lhs, rhs, { buffer = buffnr, desc = desc })
+                    vim.keymap.set(mode, lhs, rhs, { buf = buffnr, desc = desc })
                 end
 
                 -- Navigation

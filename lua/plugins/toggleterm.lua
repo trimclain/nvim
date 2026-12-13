@@ -18,7 +18,7 @@ return {
 
         -- set terminal keymaps
         function _G.set_terminal_keymaps()
-            vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], { buffer = 0 })
+            vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], { buf = 0 })
         end
         vim.cmd("autocmd! TermOpen term://*toggleterm#* lua set_terminal_keymaps()")
 

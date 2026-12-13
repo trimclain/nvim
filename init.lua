@@ -13,6 +13,8 @@
 --                                                                           --
 -------------------------------------------------------------------------------
 
+-- Requires Neovim 0.12 or later.
+
 -- Dependencies:
 -- gcc: nvim-treesitter
 -- tree-sitter-cli: nvim-treesitter

@@ -1,5 +1,4 @@
--- buffer set to true means the keymap is set only in the buffer this was sourced in
-local opts = { noremap = true, silent = true, buffer = true }
+local opts = { noremap = true, silent = true, buf = 0 }
 local keymap = vim.keymap.set
 
 -- add german letters

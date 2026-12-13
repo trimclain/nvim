@@ -2,7 +2,6 @@
 return {
     "jiaoshijie/undotree",
     -- dev = true,
-    enabled = vim.fn.has("nvim-0.11") == 1,
     cond = vim.fn.executable("diff") == 1, -- windows issues
     opts = {
         window = {

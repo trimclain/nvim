@@ -67,7 +67,7 @@ return {
     --             "n",
     --             "<leader>mp",
     --             "<cmd>MarkdownPreviewToggle<cr>",
-    --             { noremap = true, silent = true, buffer = true, desc = "Toggle Markdown Preview" }
+    --             { noremap = true, silent = true, buf = 0, desc = "Toggle Markdown Preview" }
     --         )
     --     end,
     -- },

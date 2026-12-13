@@ -1,13 +1,14 @@
-local opts = { noremap = true, silent = true, buffer = true }
+local opts = { noremap = true, silent = true, buf = 0 }
+local keymap = vim.keymap.set
 
 vim.opt_local.colorcolumn = "100"
 vim.opt_local.textwidth = 100
 
 -- set a break point for undo after Space
-vim.keymap.set("i", "<space>", "<space><c-g>u", opts)
+keymap("i", "<space>", "<space><c-g>u", opts)
 
 -- change the spellcheck language
-vim.keymap.set("n", "<leader>md", "<cmd>setlocal spelllang=de<cr>", opts)
-vim.keymap.set("n", "<leader>me", "<cmd>setlocal spelllang=en<cr>", opts)
+keymap("n", "<leader>md", "<cmd>setlocal spelllang=de<cr>", opts)
+keymap("n", "<leader>me", "<cmd>setlocal spelllang=en<cr>", opts)
 
-vim.keymap.set("i", "--", "—", opts)
+keymap("i", "--", "—", opts)

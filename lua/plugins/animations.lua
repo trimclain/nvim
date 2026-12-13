@@ -42,7 +42,6 @@ return {
     {
         "sphamba/smear-cursor.nvim",
         event = "VeryLazy",
-        enabled = vim.fn.has("nvim-0.10.2") == 1,
         cond = CONFIG.plugins.smear_cursor and vim.g.neovide == nil,
         opts = {
             -- time_interval = 7, -- animation framerate in ms (default: 17)
