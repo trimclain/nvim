@@ -1,6 +1,6 @@
 local options = {
     colorcolumn = CONFIG.opts.colorcolumn and "+0" or "", -- vertical column of same width as textwidth
-    completeopt = { "menu", "menuone", "noselect" }, -- list of options for insert mode completion (for nvim-cmp)
+    completeopt = "menu,menuone,noselect", -- list of options for insert mode completion (for nvim-cmp)
     conceallevel = 0, -- so that `` is visible in markdown files
     cursorline = CONFIG.ui.cursorline, -- highlight current line
     expandtab = CONFIG.opts.spaces_over_tabs, -- use spaces instead of tabs
@@ -22,7 +22,7 @@ local options = {
     smartcase = true, -- except when using capital letters
     smartindent = true, -- do smart autoindenting when starting a new line
     spell = false, -- enable or disable spellcheck
-    spelllang = { "en" }, -- languages used in spellcheck, install new from https://www.mirrorservice.org/pub/vim/runtime/spell/
+    spelllang = "en", -- languages used in spellcheck, install new from https://www.mirrorservice.org/pub/vim/runtime/spell/
     splitkeep = "screen", -- keep the text on the same screen line when working with splits
     splitright = true, -- force all vertical splits to go to the right of current window
     swapfile = false, -- don't create a swapfile
@@ -47,7 +47,7 @@ local options = {
 }
 
 for k, v in pairs(options) do
-    vim.opt[k] = v
+    vim.api.nvim_set_option_value(k, v, {})
 end
 
 -- Clipboard: native integration locally, yank-only OSC 52 over SSH.
@@ -60,8 +60,9 @@ if is_ssh then
         group = vim.api.nvim_create_augroup("SSHClipboard", { clear = true }),
         desc = "Forward yanks to the local clipboard over SSH",
         callback = function()
-            if vim.v.event.operator == "y" then
-                copy(vim.v.event.regcontents)
+            local lines = vim.v.event.regcontents
+            if vim.v.event.operator == "y" and type(lines) == "table" then
+                copy(lines)
             end
         end,
     })
@@ -155,7 +156,7 @@ vim.o.foldlevelstart = 0 -- 0 (all folds closed), 1 (some folds closed), 99 (no 
 -- vim.opt.diffopt:append 'vertical,context:99'
 
 -- Disable search count wrap and startup messages
-vim.opt.shortmess:append({ s = true, I = true }) -- c = true
+vim.opt.shortmess:append("sI")
 
 -- Disable health checks for these providers
 vim.g.loaded_python3_provider = 0
@@ -166,16 +167,19 @@ vim.g.loaded_node_provider = 0
 -- "o" gets overwritten on startup, so I have an autocommand to fix it
 -- see https://vi.stackexchange.com/questions/9366/set-formatoptions-in-vimrc-is-being-ignored
 -- To see what the options are use :h fo-table
-vim.opt.formatoptions = vim.opt.formatoptions
-    - "a" -- Auto formatting is BAD.
-    - "t" -- Don't auto format my code. I got linters for that.
-    + "c" -- In general, I like it when comments respect textwidth
-    + "q" -- Allow formatting comments w/ gq
-    - "o" -- O and o don't continue comments
-    + "r" -- But do continue when pressing enter.
-    + "n" -- Indent past the formatlistpat, not underneath it.
-    + "j" -- Auto-remove comments if possible.
-    - "2" -- I'm not in gradeschool anymore
+vim.opt.formatoptions = vim.opt.formatoptions - {
+    "a", -- Auto formatting is BAD.
+    "t", -- Don't auto format my code. I got linters for that.
+    "o", -- O and o don't continue comments
+    "2", -- I'm not in gradeschool anymore
+}
+vim.opt.formatoptions = vim.opt.formatoptions + {
+    c = true, -- In general, I like it when comments respect textwidth
+    q = true, -- Allow formatting comments w/ gq
+    r = true, -- But do continue when pressing enter.
+    n = true, -- Indent past the formatlistpat, not underneath it.
+    j = true, -- Auto-remove comments if possible.
+}
 
 local com = function(new, old)
     vim.api.nvim_create_user_command(new, old, {})
