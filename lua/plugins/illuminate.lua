@@ -8,6 +8,7 @@ return {
         { "[[", desc = "Prev Reference" },
     },
     opts = {
+        disable_keymaps = true,
         delay = 200,
         large_file_cutoff = 2000,
         large_file_overrides = {
@@ -16,7 +17,20 @@ return {
         filetypes_denylist = require("core.util").get_disabled_filetypes(),
     },
     config = function(_, opts)
-        require("illuminate").configure(opts)
+        local illuminate = require("illuminate")
+        illuminate.configure(opts)
+
+        -- The plugin creates default mappings before Lazy runs config().
+        for _, mapping in ipairs({
+            { "n", "<M-n>", illuminate.goto_next_reference },
+            { "n", "<M-p>", illuminate.goto_prev_reference },
+            { "o", "<M-i>", illuminate.textobj_select },
+            { "x", "<M-i>", illuminate.textobj_select },
+        }) do
+            if vim.fn.maparg(mapping[2], mapping[1], false, true).callback == mapping[3] then
+                vim.keymap.del(mapping[1], mapping[2])
+            end
+        end
 
         vim.keymap.set("n", "<leader>oi", function()
             require("illuminate").toggle()
