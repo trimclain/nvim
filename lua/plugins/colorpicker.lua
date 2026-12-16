@@ -44,40 +44,53 @@ return {
 
     -- color picker
     {
-        "KabbAmine/vCoolor.vim",
-        enabled = vim.fn.executable("zenity") == 1 or vim.fn.executable("yad") == 1,
+        "nvzone/minty",
+        dependencies = "nvzone/volt",
+        cmd = { "Shades", "Huefy" },
         keys = {
-            { "<leader>dp", "<cmd>VCoolor<cr>", desc = "Pick Color" },
+            { "<leader>dp", "<cmd>Huefy<cr>", desc = "Pick Color" },
         },
-        init = function()
-            vim.g.vcoolor_disable_mappings = 1
-            -- vim.g.vcoolor_lowercase = 1
+        opts = {
+            huefy = { border = true, position = "center" },
+            shades = { border = true, position = "center" },
+        },
+        config = function(_, opts)
+            require("minty").setup(opts)
+
+            local function color_at_cursor()
+                local col = vim.api.nvim_win_get_cursor(0)[2]
+                local line = vim.api.nvim_get_current_line()
+                for start_pos, hex, end_pos in line:gmatch("()#(%x+)()") do
+                    if (#hex == 3 or #hex == 6) and col >= start_pos - 1 and col < end_pos - 1 then
+                        if #hex == 3 then
+                            hex = hex:gsub("%x", "%0%0")
+                        end
+                        return hex, start_pos - 1, end_pos - 1
+                    end
+                end
+                local insert_col = math.max(col, vim.fn.matchend(line, ".", col))
+                return nil, insert_col, insert_col
+            end
+
+            -- Handle empty lines and short hex colors when opening either picker.
+            local function hex_on_cursor()
+                local hex = color_at_cursor()
+                return hex
+            end
+            require("minty.utils").hex_on_cursor = hex_on_cursor
+
+            -- Minty's default save only substitutes existing hex text. Also allow
+            -- inserting a color, and replace only the occurrence under the cursor.
+            for _, picker in ipairs({ "huefy", "shades" }) do
+                require("minty." .. picker .. ".api").save_color = function()
+                    local color = "#" .. require("minty." .. picker .. ".state").new_hex
+                    require("volt").close()
+
+                    local row = vim.api.nvim_win_get_cursor(0)[1]
+                    local _, start_col, end_col = color_at_cursor()
+                    vim.api.nvim_buf_set_text(0, row - 1, start_col, row - 1, end_col, { color })
+                end
+            end
         end,
     },
-
-    -- -- alternative to colorizer and colorpicker in one plugin:
-    -- {
-    --     "uga-rosa/ccc.nvim",
-    --     event = { "BufReadPost", "BufNewFile" },
-    --     keys = {
-    --         { "<M-c>", "<cmd>CccPick<cr>", desc = "Open Colorpicker" },
-    --     },
-    --     opts = {
-    --         win_opts = {
-    --             border = CONFIG.ui.border,
-    --         },
-    --         -- highlight_mode = "virtual", -- "fg" | "bg" (default) | "foreground" | "background" | "virtual"
-    --         -- virtual_symbol = " ■ ", -- default: " ● "
-    --         highlighter = {
-    --             auto_enable = true, -- enable colorizer
-    --         },
-    --     },
-    -- },
-
-    -- can't make it work for some reason
-    -- {
-    --     "nvzone/minty",
-    --     dependencies = "nvzone/volt",
-    --     cmd = { "Shades", "Huefy" },
-    -- },
 }
