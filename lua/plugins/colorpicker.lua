@@ -49,7 +49,7 @@ return {
         keys = {
             { "<M-c>", "<cmd>VCoolor<cr>", desc = "Open Colorpicker", mode = { "n", "i" } },
         },
-        config = function()
+        init = function()
             vim.g.vcoolor_disable_mappings = 1
             -- vim.g.vcoolor_lowercase = 1
         end,
