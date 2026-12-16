@@ -47,7 +47,7 @@ return {
         "KabbAmine/vCoolor.vim",
         enabled = vim.fn.executable("zenity") == 1 or vim.fn.executable("yad") == 1,
         keys = {
-            { "<M-c>", "<cmd>VCoolor<cr>", desc = "Open Colorpicker", mode = { "n", "i" } },
+            { "<leader>dp", "<cmd>VCoolor<cr>", desc = "Pick Color" },
         },
         init = function()
             vim.g.vcoolor_disable_mappings = 1
